@@ -37,6 +37,8 @@ public class SecurityConfig {
                         .requestMatchers("/", "/index.html").permitAll()
                         // отримання JWT
                         .requestMatchers("/api/v1/auth/**").permitAll()
+                        // щоб 403/404 не перетворювались на 401 (внутрішня сторінка помилки)
+                        .requestMatchers("/error").permitAll()
 
                         // доступ до /api/v1/cars/** контролюється анотаціями @PreAuthorize у CarController
                         .anyRequest().authenticated()
